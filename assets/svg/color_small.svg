@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="111" height="50" viewBox="0 0 111 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Color">
+<g id="Ellipse 8" filter="url(#filter0_d_0_210)">
+<circle cx="26" cy="20" r="17" fill="white"/>
+</g>
+<circle id="Ellipse 4" cx="26" cy="20" r="12.3636" fill="#E7C0A7"/>
+<circle id="Ellipse 5" cx="64.6364" cy="20" r="12.3636" fill="#050302"/>
+<circle id="Ellipse 6" cx="98.6364" cy="20" r="12.3636" fill="#EE6969"/>
+</g>
+<defs>
+<filter id="filter0_d_0_210" x="0" y="0" width="50" height="50" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-1" dy="5"/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.13 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_210"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_210" result="shape"/>
+</filter>
+</defs>
+</svg>
