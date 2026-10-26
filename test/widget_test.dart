@@ -6,13 +6,18 @@ import 'package:gemstore/data/repositories/store_repository.dart';
 import 'helpers.dart';
 
 void main() {
-  testWidgets('shows Loading, then the home page; opens product details', (tester) async {
+  testWidgets('shows Loading, then the home page; opens product details', (
+    tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(400, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     // în teste nu există rețea, deci imaginile din JSON sunt înlocuite cu placeholder
     await tester.pumpWidget(
-      GemStoreApp(repository: StoreRepository(FileDataSource()), loadNetworkMedia: false),
+      GemStoreApp(
+        repository: StoreRepository(FileDataSource()),
+        loadNetworkMedia: false,
+      ),
     );
     expect(find.text('Loading store…'), findsOneWidget);
 
@@ -20,6 +25,8 @@ void main() {
     expect(find.text('Feature Products'), findsOneWidget);
     expect(find.text('Turtleneck Sweater'), findsOneWidget);
 
+    await tester.drag(find.byType(ListView).at(1), const Offset(-180, 0));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sportwear Set'));
     await tester.pumpAndSettle();
     expect(find.text('Description'), findsOneWidget);
@@ -31,10 +38,15 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     await tester.pumpWidget(
-      GemStoreApp(repository: StoreRepository(FileDataSource()), loadNetworkMedia: false),
+      GemStoreApp(
+        repository: StoreRepository(FileDataSource()),
+        loadNetworkMedia: false,
+      ),
     );
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Catalog'));
     await tester.pumpAndSettle();
     expect(find.text('8 items'), findsOneWidget);

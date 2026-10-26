@@ -18,42 +18,12 @@ class RootScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tab = context.watch<TabCubit>().state;
-    final favoritesCount = context.select<FavoritesCubit, int>((c) => c.state.length);
 
     return Scaffold(
       drawer: const _DemoDrawer(),
       body: IndexedStack(
         index: tab.index,
         children: const [HomeScreen(), CatalogScreen(), FavoritesScreen()],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab.index,
-        onDestinationSelected: (i) => context.read<TabCubit>().select(AppTab.values[i]),
-        destinations: [
-          const NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Home',
-          ),
-          const NavigationDestination(
-            icon: Icon(Icons.grid_view_outlined),
-            selectedIcon: Icon(Icons.grid_view_rounded),
-            label: 'Catalog',
-          ),
-          NavigationDestination(
-            icon: Badge(
-              isLabelVisible: favoritesCount > 0,
-              label: Text('$favoritesCount'),
-              child: const Icon(Icons.favorite_border_rounded),
-            ),
-            selectedIcon: Badge(
-              isLabelVisible: favoritesCount > 0,
-              label: Text('$favoritesCount'),
-              child: const Icon(Icons.favorite_rounded),
-            ),
-            label: 'Favorites',
-          ),
-        ],
       ),
     );
   }
@@ -63,7 +33,11 @@ class RootScreen extends StatelessWidget {
 class _DemoDrawer extends StatelessWidget {
   const _DemoDrawer();
 
-  void _reloadAll(BuildContext context, {bool fail = false, bool empty = false}) {
+  void _reloadAll(
+    BuildContext context, {
+    bool fail = false,
+    bool empty = false,
+  }) {
     context.read<StoreRepository>()
       ..failNextLoad = fail
       ..emptyNextLoad = empty
@@ -94,10 +68,30 @@ class _DemoDrawer extends StatelessWidget {
                 style: ts(13, weight: 300, color: AppColors.neutral4),
               ),
             ),
+            for (final destination in AppTab.values)
+              ListTile(
+                leading: Icon(switch (destination) {
+                  AppTab.home => Icons.home_outlined,
+                  AppTab.catalog => Icons.grid_view_outlined,
+                  AppTab.favorites => Icons.favorite_border,
+                }),
+                title: Text(switch (destination) {
+                  AppTab.home => 'Home',
+                  AppTab.catalog => 'Catalog',
+                  AppTab.favorites => 'Favorites',
+                }),
+                onTap: () {
+                  context.read<TabCubit>().select(destination);
+                  Navigator.pop(context);
+                },
+              ),
             const Divider(color: AppColors.line),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
-              child: Text('DEMO STATES', style: ts(11, weight: 600, color: AppColors.grey, ls: 1)),
+              child: Text(
+                'DEMO STATES',
+                style: ts(11, weight: 600, color: AppColors.grey, ls: 1),
+              ),
             ),
             ListTile(
               leading: const Icon(Icons.refresh_rounded),

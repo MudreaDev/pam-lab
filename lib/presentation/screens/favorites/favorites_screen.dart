@@ -26,7 +26,9 @@ class FavoritesScreen extends StatelessWidget {
         onRetry: () => context.read<CatalogCubit>().load(refresh: true),
       );
     } else {
-      final products = catalog.allProducts.where((p) => favorites.contains(p.id)).toList();
+      final products = catalog.allProducts
+          .where((p) => favorites.contains(p.id))
+          .toList();
       body = products.isEmpty
           ? EmptyView(
               icon: Icons.favorite_border_rounded,
@@ -48,7 +50,12 @@ class FavoritesScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () => context.read<TabCubit>().select(AppTab.home),
+        ),
+        title: const Text('Favorites'),
+      ),
       body: body,
     );
   }

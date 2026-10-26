@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/product.dart';
-import 'app_network_image.dart';
+import 'design_image.dart';
 
 /// Card orizontal compact (imagine 66x66 + nume + preț), ca în "Recommended".
 class ProductTile extends StatelessWidget {
@@ -42,13 +42,14 @@ class ProductTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AppNetworkImage(
-              product.imageUrl,
+            DesignImage(
+              product.id,
+              fallbackUrl: product.imageUrl,
               width: 66,
               height: 66,
-              borderRadius: BorderRadius.circular(8),
+              radius: 8,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 9),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +69,7 @@ class ProductTile extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) ...[trailing!, const SizedBox(width: 12)],
+            if (trailing != null) ...[trailing!, const SizedBox(width: 9)],
           ],
         ),
       ),

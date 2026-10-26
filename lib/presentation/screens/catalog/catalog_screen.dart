@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../logic/navigation/tab_cubit.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../logic/catalog/catalog_cubit.dart';
 import '../../widgets/product_card.dart';
@@ -34,7 +35,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Catalog')),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () => context.read<TabCubit>().select(AppTab.home),
+        ),
+        title: const Text('Catalog'),
+      ),
       body: BlocConsumer<CatalogCubit, CatalogState>(
         // când căutarea e resetată din altă parte (ex. "Show all"), golim câmpul
         listenWhen: (a, b) => a.query != b.query,
@@ -86,7 +92,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ? 'No products match the selected filters.'
               : 'No products match "${state.query.trim()}".',
           actionLabel: noData ? 'Reload' : 'Clear filters',
-          onAction: noData ? () => cubit.load(refresh: true) : cubit.clearFilters,
+          onAction: noData
+              ? () => cubit.load(refresh: true)
+              : cubit.clearFilters,
         );
       case CatalogStatus.success:
         return RefreshIndicator(
@@ -164,10 +172,17 @@ class _Toolbar extends StatelessWidget {
                 tooltip: 'Sort',
                 itemBuilder: (_) => [
                   for (final o in SortOption.values)
-                    CheckedPopupMenuItem(value: o, checked: o == state.sort, child: Text(o.label)),
+                    CheckedPopupMenuItem(
+                      value: o,
+                      checked: o == state.sort,
+                      child: Text(o.label),
+                    ),
                 ],
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   child: Row(
                     children: [
                       const Icon(Icons.swap_vert_rounded, size: 20),
@@ -178,7 +193,8 @@ class _Toolbar extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              if (state.status == CatalogStatus.success || state.status == CatalogStatus.empty)
+              if (state.status == CatalogStatus.success ||
+                  state.status == CatalogStatus.empty)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: Text(
@@ -207,7 +223,10 @@ class _Toolbar extends StatelessWidget {
                       ),
                     ),
                   ActionChip(
-                    label: Text('Clear', style: ts(12, weight: 500, color: AppColors.favorite)),
+                    label: Text(
+                      'Clear',
+                      style: ts(12, weight: 500, color: AppColors.favorite),
+                    ),
                     backgroundColor: Colors.white,
                     side: const BorderSide(color: AppColors.line),
                     shape: const StadiumBorder(),

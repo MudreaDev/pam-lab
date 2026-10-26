@@ -10,8 +10,13 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(400, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
-      GemStoreApp(repository: StoreRepository(FileDataSource()), loadNetworkMedia: false),
+      GemStoreApp(
+        repository: StoreRepository(FileDataSource()),
+        loadNetworkMedia: false,
+      ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Catalog'));
     await tester.pumpAndSettle();

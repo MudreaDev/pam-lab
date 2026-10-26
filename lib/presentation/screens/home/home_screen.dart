@@ -24,6 +24,8 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 104 - MediaQuery.paddingOf(context).top.clamp(0, 44),
+        leadingWidth: 82,
         leading: IconButton(
           tooltip: 'Menu',
           // contextul e deasupra Scaffold-ului propriu -> deschide drawer-ul din RootScreen
@@ -37,12 +39,16 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: 'Notifications',
-            onPressed: () =>
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(const SnackBar(content: Text('No new notifications'))),
-            icon: SvgPicture.asset('assets/svg/bell.svg', width: 26, height: 26),
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('No new notifications')),
+            ),
+            icon: SvgPicture.asset(
+              'assets/svg/bell.svg',
+              width: 26,
+              height: 26,
+            ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 24),
         ],
       ),
       body: BlocBuilder<HomeCubit, HomeState>(
@@ -83,13 +89,12 @@ class _HomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = state.data;
-    const gap = SizedBox(height: 28);
 
     return RefreshIndicator(
       color: AppColors.ink,
       onRefresh: () => context.read<HomeCubit>().load(refresh: true),
       child: ListView(
-        padding: const EdgeInsets.only(top: 12, bottom: 32),
+        padding: const EdgeInsets.only(top: 21, bottom: 17),
         children: [
           if (data.categories.isNotEmpty) ...[
             CategorySelector(
@@ -97,51 +102,58 @@ class _HomeContent extends StatelessWidget {
               selectedId: state.selectedCategoryId,
               onSelected: context.read<HomeCubit>().selectCategory,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 30),
           ],
           if (data.heroBanner case final hero?) ...[
             HeroCarousel(banner: hero, onAction: () => _showCatalog(context)),
-            gap,
+            const SizedBox(height: 35),
           ],
           if (data.featureProducts.isNotEmpty) ...[
             SectionHeader(
               title: ProductSection.featured.label,
               onShowAll: () => _showAll(context, ProductSection.featured),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
             _HorizontalProducts(products: data.featureProducts),
-            gap,
+            const SizedBox(height: 19),
           ],
           if (data.newCollection case final banner?) ...[
             CollectionBannerCard(
               banner: banner,
-              height: 157,
+              height: 158,
               fullBleed: true,
               onTap: () => _showCatalog(context),
             ),
-            gap,
+            const SizedBox(height: 38),
           ],
           if (data.recommended.isNotEmpty) ...[
             SectionHeader(
               title: ProductSection.recommended.label,
               onShowAll: () => _showAll(context, ProductSection.recommended),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 30),
             _RecommendedRow(products: data.recommended),
-            gap,
+            const SizedBox(height: 34),
           ],
-          if (data.topCollections.isNotEmpty || data.categoryPromos.isNotEmpty) ...[
-            SectionHeader(title: 'Top Collection', onShowAll: () => _showCatalog(context)),
-            const SizedBox(height: 12),
+          if (data.topCollections.isNotEmpty ||
+              data.categoryPromos.isNotEmpty) ...[
+            SectionHeader(
+              title: 'Top Collection',
+              onShowAll: () => _showCatalog(context),
+            ),
+            const SizedBox(height: 33),
             for (final (i, c) in data.topCollections.indexed) ...[
               CollectionBannerCard(
                 banner: c,
-                height: i == 0 ? 141 : 210,
+                height: i == 0 ? 141 : 229,
                 onTap: () => _showCatalog(context),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: i == 0 ? 0 : 16),
             ],
-            _PromoGrid(promos: data.categoryPromos, onTap: () => _showCatalog(context)),
+            _PromoGrid(
+              promos: data.categoryPromos,
+              onTap: () => _showCatalog(context),
+            ),
           ],
         ],
       ),
@@ -157,13 +169,14 @@ class _HorizontalProducts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 230,
+      height: 227,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 32),
         itemCount: products.length,
         separatorBuilder: (_, _) => const SizedBox(width: 20),
         itemBuilder: (context, i) => ProductCard(
+          showFavorite: false,
           product: products[i],
           onTap: () => ProductDetailsScreen.open(context, products[i].id),
         ),
@@ -180,12 +193,12 @@ class _RecommendedRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 90,
+      height: 66,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 32),
         itemCount: products.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 30),
+        separatorBuilder: (_, _) => const SizedBox(width: 15),
         itemBuilder: (context, i) => ProductTile(
           width: 213,
           product: products[i],
@@ -212,7 +225,11 @@ class _PromoGrid extends StatelessWidget {
           for (final (i, p) in promos.indexed) ...[
             if (i > 0) const SizedBox(width: 10),
             Expanded(
-              child: CategoryPromoCard(promo: p, imageFirst: i.isEven, onTap: onTap),
+              child: CategoryPromoCard(
+                promo: p,
+                imageFirst: i.isEven,
+                onTap: onTap,
+              ),
             ),
           ],
         ],

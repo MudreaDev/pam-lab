@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../data/models/product_details.dart';
-import '../../../widgets/app_network_image.dart';
+import '../../../widgets/design_image.dart';
 import '../../../widgets/rating_stars.dart';
 
 /// Secțiune cu titlu și săgeată de expandare ("Description", "Reviews"...).
@@ -38,13 +38,21 @@ class ExpandableSection extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: ts(16, weight: 700, color: AppColors.sectionInk, lh: 22.5),
+                    style: ts(
+                      16,
+                      weight: 400,
+                      color: AppColors.sectionInk,
+                      lh: 22.5,
+                    ),
                   ),
                 ),
                 AnimatedRotation(
                   turns: (arrowUp ?? expanded) ? 0.5 : 0,
                   duration: const Duration(milliseconds: 200),
-                  child: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.ink),
+                  child: const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: AppColors.ink,
+                  ),
                 ),
               ],
             ),
@@ -55,7 +63,10 @@ class ExpandableSection extends StatelessWidget {
           duration: const Duration(milliseconds: 220),
           alignment: Alignment.topCenter,
           child: expanded
-              ? Padding(padding: const EdgeInsets.only(top: 16, bottom: 8), child: child)
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 16, bottom: 8),
+                  child: child,
+                )
               : const SizedBox(width: double.infinity),
         ),
       ],
@@ -84,7 +95,12 @@ class RatingSummary extends StatelessWidget {
           children: [
             Text(
               rating.toStringAsFixed(1),
-              style: ts(40, weight: 700, color: const Color(0xFF231F20), lh: 45),
+              style: ts(
+                40,
+                weight: 700,
+                color: const Color(0xFF231F20),
+                lh: 45,
+              ),
             ),
             const SizedBox(width: 8),
             Padding(
@@ -100,7 +116,10 @@ class RatingSummary extends StatelessWidget {
               children: [
                 RatingStars(rating: rating, size: 20),
                 const SizedBox(height: 6),
-                Text('$ratingCount ratings', style: ts(10, weight: 300, color: AppColors.muted)),
+                Text(
+                  '$ratingCount ratings',
+                  style: ts(10, weight: 300, color: AppColors.muted),
+                ),
               ],
             ),
           ],
@@ -113,10 +132,17 @@ class RatingSummary extends StatelessWidget {
               children: [
                 SizedBox(
                   width: 10,
-                  child: Text('${r.stars}', style: ts(12, weight: 300, color: AppColors.muted)),
+                  child: Text(
+                    '${r.stars}',
+                    style: ts(12, weight: 300, color: AppColors.muted),
+                  ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(Icons.star_rounded, size: 14, color: AppColors.green),
+                const Icon(
+                  Icons.star_rounded,
+                  size: 14,
+                  color: AppColors.green,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: ClipRRect(
@@ -159,18 +185,22 @@ class ReviewTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppNetworkImage(
-                review.avatarUrl,
+              DesignImage(
+                review.id,
+                fallbackUrl: review.avatarUrl,
                 width: 36,
                 height: 36,
-                borderRadius: BorderRadius.circular(18),
+                radius: 18,
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(review.author, style: ts(13, weight: 700, color: AppColors.sectionInk)),
+                    Text(
+                      review.author,
+                      style: ts(13, weight: 700, color: AppColors.sectionInk),
+                    ),
                     const SizedBox(height: 4),
                     RatingStars(rating: review.rating, size: 12, spacing: 1),
                   ],
@@ -178,7 +208,12 @@ class ReviewTile extends StatelessWidget {
               ),
               Text(
                 review.createdAtLabel,
-                style: ts(11, weight: 600, color: const Color(0x4033302E), family: 'Nunito'),
+                style: ts(
+                  11,
+                  weight: 600,
+                  color: const Color(0x4033302E),
+                  family: 'Nunito',
+                ),
               ),
             ],
           ),

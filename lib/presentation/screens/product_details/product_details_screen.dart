@@ -7,7 +7,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/models/product_details.dart';
 import '../../../data/repositories/store_repository.dart';
 import '../../../logic/product_details/product_details_cubit.dart';
-import '../../widgets/app_network_image.dart';
+import '../../widgets/design_image.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/page_dots.dart';
 import '../../widgets/product_card.dart';
@@ -22,14 +22,19 @@ class ProductDetailsScreen extends StatelessWidget {
   final String productId;
 
   static Future<void> open(BuildContext context, String productId) {
-    return Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => ProductDetailsScreen(productId: productId)));
+    return Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ProductDetailsScreen(productId: productId),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ProductDetailsCubit(context.read<StoreRepository>(), productId)..load(),
+      create: (context) =>
+          ProductDetailsCubit(context.read<StoreRepository>(), productId)
+            ..load(),
       child: const _ProductDetailsView(),
     );
   }
@@ -56,7 +61,9 @@ class _ProductDetailsView extends StatelessWidget {
         ),
         DetailsStatus.success => _DetailsBody(state: state, details: details!),
       },
-      bottomNavigationBar: details == null ? null : _AddToCartBar(state: state, details: details),
+      bottomNavigationBar: details == null
+          ? null
+          : _AddToCartBar(state: state, details: details),
     );
   }
 }
@@ -72,7 +79,10 @@ class _WithBackButton extends StatelessWidget {
       children: [
         Positioned.fill(child: child),
         const SafeArea(
-          child: Padding(padding: EdgeInsets.all(16), child: _CircleBackButton()),
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: _CircleBackButton(),
+          ),
         ),
       ],
     );
@@ -128,7 +138,11 @@ class _DetailsBody extends StatelessWidget {
               child: PageView.builder(
                 itemCount: gallery.length,
                 onPageChanged: cubit.setGalleryPage,
-                itemBuilder: (_, i) => AppNetworkImage(gallery[i], alignment: Alignment.topCenter),
+                itemBuilder: (_, i) => DesignImage(
+                  product.id,
+                  fallbackUrl: gallery[i],
+                  detail: true,
+                ),
               ),
             ),
           ),
@@ -136,16 +150,23 @@ class _DetailsBody extends StatelessWidget {
             top: galleryHeight - 67,
             left: 0,
             right: 0,
-            child: PageDots(count: gallery.length, active: state.galleryIndex, color: Colors.white),
+            child: PageDots(
+              count: gallery.length,
+              active: state.galleryIndex,
+              color: AppColors.dark,
+            ),
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: EdgeInsets.symmetric(
+                horizontal: 30,
+                vertical: 59 - MediaQuery.paddingOf(context).top.clamp(0, 44),
+              ),
               child: Row(
                 children: [
                   const _CircleBackButton(),
                   const Spacer(),
-                  FavoriteButton(productId: product.id, size: 38),
+                  FavoriteButton(productId: product.id, size: 32),
                 ],
               ),
             ),
@@ -153,11 +174,17 @@ class _DetailsBody extends StatelessWidget {
           // ------------------------------------------- foaia albă cu detalii
           Container(
             margin: const EdgeInsets.only(top: galleryHeight - 45),
-            padding: const EdgeInsets.fromLTRB(32, 28, 32, 24),
+            padding: const EdgeInsets.fromLTRB(32, 51, 32, 37),
             decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-              boxShadow: [BoxShadow(color: Color(0x40000000), blurRadius: 10, spreadRadius: -2)],
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x14000000),
+                  blurRadius: 4,
+                  spreadRadius: 0,
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,7 +221,12 @@ class _DetailsBody extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Similar Product',
-                    style: ts(16, weight: 700, color: AppColors.sectionInk, lh: 22.5),
+                    style: ts(
+                      16,
+                      weight: 400,
+                      color: AppColors.sectionInk,
+                      lh: 22.5,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
@@ -208,6 +240,7 @@ class _DetailsBody extends StatelessWidget {
                         final p = details.similarProducts[i];
                         return ProductCard(
                           product: p,
+                          showFavorite: false,
                           onTap: () => ProductDetailsScreen.open(context, p.id),
                         );
                       },
@@ -237,18 +270,24 @@ class _TitleRow extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: Text(p.name, style: ts(18, weight: 700, lh: 25))),
+            Expanded(child: Text(p.name, style: ts(18, weight: 500, lh: 25))),
             const SizedBox(width: 12),
-            Text(formatPrice(p.price, p.currency), style: ts(26, weight: 700, lh: 36.56)),
+            Text(
+              formatPrice(p.price, p.currency),
+              style: ts(26, weight: 700, lh: 36.56),
+            ),
           ],
         ),
         if (details.rating case final rating?) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: 10),
           Row(
             children: [
               RatingStars(rating: rating, size: 20),
               const SizedBox(width: 8),
-              Text('(${details.ratingCount})', style: ts(12, weight: 300, lh: 16)),
+              Text(
+                '(${details.ratingCount})',
+                style: ts(12, weight: 300, lh: 16),
+              ),
             ],
           ),
         ],
@@ -275,10 +314,7 @@ class _Selectors extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Color${state.selectedColor == null ? '' : ' · ${state.selectedColor!.name}'}',
-                  style: label,
-                ),
+                Text('Color', style: label),
                 const SizedBox(height: 10),
                 ColorSelector(
                   colors: details.colors,
@@ -308,7 +344,11 @@ class _Selectors extends StatelessWidget {
 }
 
 class _Description extends StatelessWidget {
-  const _Description({required this.text, required this.expanded, required this.onToggle});
+  const _Description({
+    required this.text,
+    required this.expanded,
+    required this.onToggle,
+  });
 
   final String text;
   final bool expanded;
@@ -321,7 +361,7 @@ class _Description extends StatelessWidget {
       children: [
         Text(
           text,
-          maxLines: expanded ? null : 3,
+          maxLines: expanded ? null : 5,
           overflow: expanded ? TextOverflow.visible : TextOverflow.ellipsis,
           style: ts(12, weight: 300, lh: 20),
         ),
@@ -409,7 +449,7 @@ class _AddToCartBar extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 72,
+            height: 82,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

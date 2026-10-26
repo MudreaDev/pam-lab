@@ -44,9 +44,9 @@ lib/
 | Stările Loading / Success / Empty / Error | `HomeState` (clase `sealed`), `CatalogStatus`, `DetailsStatus` + `LoadingView`, `EmptyView`, `ErrorView` |
 | Listă de elemente | Ecranul **Catalog** (grilă cu toate produsele) + listele orizontale de pe Home |
 | Căutare | câmpul de căutare din Catalog (cu debounce de 300 ms) |
-| Filtrare | butonul **Filter**: după secțiune și interval de preț |
+| Filtrare | meniul **Catalog → Filter**: după secțiune și interval de preț |
 | Sortare | butonul **Sort**: după preț (crescător/descrescător) și nume (A–Z / Z–A) |
-| Favorite | inimioara de pe fiecare card și tab-ul **Favorites**; valoarea inițială vine din `actions.isFavorite` |
+| Favorite | inimioara din Catalog sau pagina de detalii și meniul **Favorites**; valoarea inițială vine din `actions.isFavorite` |
 | Pagina de detalii | `ProductDetailsScreen`: galerie, culori, mărimi (S/M indisponibile conform JSON), descriere, rating, recenzii, produse similare, Add To Cart |
 
 ### Demonstrarea stărilor
@@ -65,3 +65,30 @@ când lista de favorite e goală.
 - `test/repository_test.dart`: parsarea JSON-ului și repository-ul
 - `test/cubits_test.dart`: toate Cubit-urile și stările lor (`bloc_test`)
 - `test/widget_test.dart`, `test/filter_sheet_test.dart`: teste de UI
+
+## Design V1 și versiuni Git
+
+- `lab3-actual`: versiunea Lab 3 de dinaintea refacerii UI-ului (`20ca99d`).
+- `lab3-figma-v1`: UI refăcut după ecranele V1, cu logica Cubit existentă.
+- Referință: https://www.figma.com/design/E3jbOQxGdP5aBeryFtoums/Laboratoare-2026--Copy-?node-id=0-1
+
+JSON-ul original rămâne neschimbat: produse, prețuri, texte, culori, mărimi,
+ratinguri, recenzii și stări inițiale. Imaginile de prezentare sunt cele originale
+exportate din Figma și incluse local în assets/images. DesignImage asociază
+imaginile produselor și avatarurile cu ID-urile din JSON; pentru produse noi,
+fără asociere, este folosit imageUrl din JSON. Bannerele V1 folosesc imaginile
+locale și textele încărcate din JSON.
+
+Home nu mai are bara Material de navigare și nici inimioare suprapuse pe produse.
+Catalogul și Favoritele se deschid din meniul lateral; Show all deschide Catalogul.
+În Catalog rămân căutarea, filtrarea, sortarea și butoanele de favorite.
+
+Diferențe intenționate de conținut: JSON-ul are trei produse Feature (Figma are
+patru), două intrări în galeria produsului și valorile proprii pentru recenzii.
+Nu sunt adăugate produse sau statistici inventate pentru a umple designul.
+Fontul principal rămâne Outfit din proiect; Product Sans din Figma nu este inclus.
+Roboto este inclus cu licența OFL pentru etichetele promoționale.
+
+Verificare vizuală: flutter test test/figma_visual_test.dart generează capturi
+cu fonturile și imaginile reale în build/design-review/home.png și product.png.
+Capturile nu simulează pictogramele barei de stare a telefonului.

@@ -63,7 +63,11 @@ flutter:
   assets:
     - assets/data/
     - assets/svg/
+    - assets/images/
   fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto.ttf
     - family: Outfit
       fonts:
         - asset: assets/fonts/Outfit.ttf
