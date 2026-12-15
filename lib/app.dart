@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/theme/app_theme.dart';
-import 'data/repositories/store_repository.dart';
+import 'domain/repositories/store_repository.dart';
 import 'logic/catalog/catalog_cubit.dart';
 import 'logic/favorites/favorites_cubit.dart';
 import 'logic/home/home_cubit.dart';

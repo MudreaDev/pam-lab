@@ -4,8 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../data/models/product_details.dart';
-import '../../../data/repositories/store_repository.dart';
+import '../../../domain/entities/product_details.dart';
+import '../../../domain/repositories/store_repository.dart';
 import '../../../logic/product_details/product_details_cubit.dart';
 import '../../widgets/design_image.dart';
 import '../../widgets/favorite_button.dart';

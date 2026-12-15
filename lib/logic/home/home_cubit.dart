@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/models/home_data.dart';
-import '../../data/repositories/store_repository.dart';
+import '../../domain/entities/home_data.dart';
+import '../../domain/repositories/store_repository.dart';
 
 part 'home_state.dart';
 

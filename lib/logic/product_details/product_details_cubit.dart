@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/models/product_details.dart';
-import '../../data/repositories/store_repository.dart';
+import '../../domain/entities/product_details.dart';
+import '../../domain/repositories/store_repository.dart';
 
 part 'product_details_state.dart';
 

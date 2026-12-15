@@ -30,4 +30,5 @@ class AssetStoreDataSource implements StoreDataSource {
   }
 }
 
-Map<String, dynamic> _decode(String raw) => jsonDecode(raw) as Map<String, dynamic>;
+Map<String, dynamic> _decode(String raw) =>
+    jsonDecode(raw) as Map<String, dynamic>;

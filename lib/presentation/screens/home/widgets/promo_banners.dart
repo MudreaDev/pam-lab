@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../data/models/home_data.dart';
+import '../../../../domain/entities/home_data.dart';
 import '../../../widgets/artwork_crop.dart';
 
 /// Artwork is composed in local Figma coordinates; copy comes from JSON.

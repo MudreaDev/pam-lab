@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../data/models/product_details.dart';
+import '../../../../domain/entities/product_details.dart';
 import '../../../widgets/design_image.dart';
 import '../../../widgets/rating_stars.dart';
 

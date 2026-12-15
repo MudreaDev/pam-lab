@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../data/models/home_data.dart';
+import '../../../../domain/entities/home_data.dart';
 import '../../../widgets/artwork_crop.dart';
 import '../../../widgets/page_dots.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/repositories/store_repository.dart';
+import '../../domain/repositories/store_repository.dart';
 
 /// Id-urile produselor favorite. Valoarea inițială vine din JSON
 /// (`productPage.product.actions.isFavorite`).

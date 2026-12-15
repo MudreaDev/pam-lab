@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../data/models/product_details.dart';
+import '../../../../domain/entities/product_details.dart';
 
 class ColorSelector extends StatelessWidget {
   const ColorSelector({

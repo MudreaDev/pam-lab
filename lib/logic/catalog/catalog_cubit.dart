@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/models/product.dart';
-import '../../data/repositories/store_repository.dart';
+import '../../domain/entities/product.dart';
+import '../../domain/repositories/store_repository.dart';
 
 part 'catalog_state.dart';
 
@@ -23,7 +23,7 @@ class CatalogCubit extends Cubit<CatalogState> {
     try {
       final products = await _repository.fetchProducts();
       if (isClosed) return;
-      _apply(state.copyWith(allProducts: products));
+      _apply(state.copyWith(status: CatalogStatus.success, allProducts: products));
     } catch (e) {
       if (!isClosed) {
         emit(state.copyWith(status: CatalogStatus.error, errorMessage: e.toString()));

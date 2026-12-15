@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../data/models/product.dart';
+import '../../../../domain/entities/product.dart';
 import '../../../../logic/catalog/catalog_cubit.dart';
 
 /// Bottom sheet pentru filtrare după secțiune și interval de preț.

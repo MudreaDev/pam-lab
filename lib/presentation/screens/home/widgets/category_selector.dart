@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../data/models/home_data.dart';
+import '../../../../domain/entities/home_data.dart';
 
 class CategorySelector extends StatelessWidget {
   const CategorySelector({

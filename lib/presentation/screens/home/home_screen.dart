@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../data/models/home_data.dart';
-import '../../../data/models/product.dart';
+import '../../../domain/entities/home_data.dart';
+import '../../../domain/entities/product.dart';
 import '../../../logic/catalog/catalog_cubit.dart';
 import '../../../logic/home/home_cubit.dart';
 import '../../../logic/navigation/tab_cubit.dart';

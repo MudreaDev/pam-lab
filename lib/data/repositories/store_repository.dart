@@ -1,20 +1,15 @@
+import '../../domain/repositories/store_repository.dart' show StoreException;
+import '../../domain/repositories/store_repository.dart' as domain;
+export '../../domain/repositories/store_repository.dart' show StoreException;
 import '../datasources/store_data_source.dart';
 import '../models/home_data.dart';
 import '../models/product.dart';
 import '../models/product_details.dart';
 import '../models/store_data.dart';
 
-class StoreException implements Exception {
-  const StoreException(this.message);
-  final String message;
-
-  @override
-  String toString() => message;
-}
-
 /// Sursa unică de date pentru Cubit-uri. Încarcă JSON-ul o singură dată și
 /// păstrează rezultatul în cache până la [refresh].
-class StoreRepository {
+class StoreRepository implements domain.StoreRepository {
   StoreRepository(this._source);
 
   final StoreDataSource _source;
@@ -48,11 +43,14 @@ class StoreRepository {
     }
   }
 
+  @override
   void refresh() => _cache = null;
 
+  @override
   Future<HomeData> fetchHome() async => (await _data()).home;
 
   /// Toate produsele (fără duplicate), pentru lista cu căutare/filtrare/sortare.
+  @override
   Future<List<Product>> fetchProducts() async {
     final data = await _data();
     final all = [
@@ -67,6 +65,7 @@ class StoreRepository {
     ];
   }
 
+  @override
   Future<ProductDetails> fetchProductDetails(String id) async {
     final page = (await _data()).productPage;
     if (page != null && page.product.id == id) return page;
@@ -75,10 +74,13 @@ class StoreRepository {
     final product = products.where((p) => p.id == id).firstOrNull;
     if (product == null) throw StoreException('Product "$id" not found');
 
-    final similar = products.where((p) => p.section == product.section && p.id != id).toList();
+    final similar = products
+        .where((p) => p.section == product.section && p.id != id)
+        .toList();
     return ProductDetails.basic(product, similar: similar);
   }
 
+  @override
   Future<Set<String>> fetchInitialFavorites() async {
     final page = (await _data()).productPage;
     return {if (page != null && page.isFavorite) page.product.id};

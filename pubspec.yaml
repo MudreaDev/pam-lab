@@ -1,5 +1,5 @@
 name: gemstore
-description: "GemStore - laborator 3 (Cubit, JSON asincron)."
+description: "GemStore - HTTP, JSON și Clean Architecture (varianta 1)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -37,6 +37,7 @@ dependencies:
   flutter_svg: ^2.3.0
   flutter_bloc: ^9.1.1
   equatable: ^3.0.0
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

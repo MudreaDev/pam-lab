@@ -1,3 +1,4 @@
+import 'store_json.dart';
 import 'home_data.dart';
 import 'product_details.dart';
 
@@ -10,8 +11,10 @@ class StoreData {
     final page = json['productPage'] as Map<String, dynamic>?;
     final product = page?['product'] as Map<String, dynamic>?;
     return StoreData(
-      home: HomeData.fromJson(home ?? const {}),
-      productPage: product == null ? null : ProductDetails.fromJson(product),
+      home: HomeDataJson.fromJson(home ?? const {}),
+      productPage: product == null
+          ? null
+          : ProductDetailsJson.fromJson(product),
     );
   }
 

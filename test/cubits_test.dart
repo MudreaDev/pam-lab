@@ -53,6 +53,14 @@ void main() {
   });
 
   group('CatalogCubit', () {
+    test('an empty API response becomes Empty instead of remaining Loading', () async {
+      final c = _catalog(_repo(json: const {}));
+      addTearDown(c.close);
+      await c.load();
+      expect(c.state.status, CatalogStatus.empty);
+      expect(c.state.visibleProducts, isEmpty);
+    });
+
     test('loads all products', () async {
       final c = _catalog(_repo());
       await c.load();

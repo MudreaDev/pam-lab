@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatters.dart';
-import '../../data/models/product.dart';
+import '../../domain/entities/product.dart';
 import 'design_image.dart';
 
 /// Card orizontal compact (imagine 66x66 + nume + preț), ca în "Recommended".
